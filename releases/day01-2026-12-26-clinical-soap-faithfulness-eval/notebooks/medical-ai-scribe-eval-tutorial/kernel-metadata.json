@@ -1,0 +1,24 @@
+{
+  "id": "muhammadumerariyan/medical-ai-scribe-evaluation-beginners-guide",
+  "title": "Beginner's Guide: Evaluating Medical AI Scribes in Python (AI Made Practical)",
+  "code_file": "medical-ai-scribe-eval-tutorial.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": "false",
+  "enable_gpu": "false",
+  "enable_tpu": "false",
+  "enable_internet": "false",
+  "keywords": [
+    "healthcare",
+    "medicine",
+    "nlp",
+    "beginner",
+    "tutorial"
+  ],
+  "dataset_sources": [
+    "muhammadumerariyan/clinical-soap-faithfulness-eval"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}
