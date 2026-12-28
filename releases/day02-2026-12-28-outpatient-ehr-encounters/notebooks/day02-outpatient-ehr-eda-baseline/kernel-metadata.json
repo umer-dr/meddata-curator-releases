@@ -1,0 +1,23 @@
+{
+  "id": "muhammadumerariyan/synthetic-outpatient-ehr-eda-and-baseline",
+  "title": "Synthetic Outpatient EHR: EDA and Baseline",
+  "code_file": "day02-outpatient-ehr-encounters-eda-baseline.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": "false",
+  "enable_gpu": "false",
+  "enable_tpu": "false",
+  "enable_internet": "false",
+  "keywords": [
+    "healthcare",
+    "health",
+    "medicine",
+    "nlp"
+  ],
+  "dataset_sources": [
+    "muhammadumerariyan/synthetic-outpatient-ehr-encounters"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}
