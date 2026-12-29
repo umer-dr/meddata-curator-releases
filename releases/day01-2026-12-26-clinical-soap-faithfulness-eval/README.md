@@ -20,7 +20,7 @@ Ambient AI scribes can add facts that were never said (hallucinations), drop cli
 - Build regression tests for clinical documentation pipelines.
 - Teach or demonstrate clinical note QA without any privacy risk.
 
-> This Kaggle dataset hosts the free sample in JSONL, CSV and Parquet, together with the documentation and example scripts.
+> This folder hosts the free sample as JSONL and CSV, together with the documentation and example scripts. The Parquet sample (`sample/clinical_soap_faithfulness_eval_sample.parquet`) is available on [Kaggle](https://www.kaggle.com/datasets/muhammadumerariyan/clinical-soap-faithfulness-eval) and inside the free-sample ZIP (`clinical-soap-faithfulness-v1.0-free-sample.zip`).
 
 ## Dataset statistics (v1.0.1)
 
@@ -141,7 +141,7 @@ DATA_DICTIONARY.md                 Field-by-field definitions
 METHODOLOGY_AND_LIMITATIONS.md     Generation method, validation, limitations, disclaimer
 LICENSE_SAMPLE_CC0_1.0.txt         CC0 1.0 license for this public sample and example scripts
 examples/                          quickstart.py, eval_faithfulness.py
-sample/                            40-encounter free sample (JSONL, CSV, Parquet)
+sample/                            40-encounter free sample (JSONL, CSV; Parquet on Kaggle and in the free-sample ZIP)
 ```
 
 ## License

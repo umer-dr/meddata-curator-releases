@@ -7,7 +7,9 @@ Structured outpatient electronic health record (EHR) encounters for medical AI, 
 Created by **Muhammad Umer Ariyan — Astronaut Solutions** · [muhammadumer.com](https://muhammadumer.com)
 
 - Full paid pack (400 encounters from 320 synthetic patients): [product details](https://muhammadumer.com/products/)
-- Free sample (40 encounters, stratified: 4 from each of 10 clinics): included under [`sample/`](sample/)
+- Free sample (40 encounters, stratified: 4 from each of 10 clinics): included under [`sample/`](sample/) (JSONL and CSV)
+
+> GitHub note: this repository folder hosts the free sample as JSONL and CSV. The Parquet sample (`sample/outpatient_ehr_encounters_sample.parquet`) is available on [Kaggle](https://www.kaggle.com/datasets/muhammadumerariyan/synthetic-outpatient-ehr-encounters) and inside the free-sample ZIP (`outpatient-ehr-encounters-v1.0-free-sample.zip`).
 
 ---
 
