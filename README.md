@@ -16,8 +16,8 @@ This repository is the public release log for a daily pipeline of fully syntheti
 
 | Name | Date | Description | Kaggle Link | License |
 | :--- | :--- | :--- | :--- | :--- |
-| Synthetic Clinical SOAP Note Faithfulness Eval (v1.0) | 2026-12-26 | 100% synthetic outpatient encounters (40-encounter free sample, 80 labeled AI errors) + Healthcare AI EDA & Beginner Tutorial notebooks | [Kaggle Dataset](https://www.kaggle.com/datasets/muhammadumerariyan/clinical-soap-faithfulness-eval) | CC-BY-4.0 (Sample) / Commercial (Full) |
-| Synthetic Outpatient EHR Encounter Records (v1.0) | 2026-12-28 | 100% synthetic outpatient EHR encounters with demographics, vitals, ICD-10-CM problem lists, medications, allergies, labs and a follow-up priority label (40-encounter free sample of the 400-encounter pack) + EDA & baseline notebook | [Kaggle Dataset](https://www.kaggle.com/datasets/muhammadumerariyan/synthetic-outpatient-ehr-encounters) · [Kaggle Notebook](https://www.kaggle.com/code/muhammadumerariyan/synthetic-outpatient-ehr-eda-and-baseline) | CC0-1.0 (Sample) / Commercial (Full) |
+| Synthetic Clinical SOAP Note Faithfulness Eval (v1.0.1) | 2026-12-26 | 100% synthetic outpatient encounters (40-encounter free sample, 80 labeled AI errors) + Healthcare AI EDA & Beginner Tutorial notebooks | [Kaggle Dataset](https://www.kaggle.com/datasets/muhammadumerariyan/clinical-soap-faithfulness-eval) | CC0-1.0 (Sample) / Commercial (Full) |
+| Synthetic Outpatient EHR Encounter Records (v1.0.1) | 2026-12-28 | 100% synthetic outpatient EHR encounters with demographics, vitals, ICD-10-CM problem lists, medications, allergies, labs and a follow-up priority label (40-encounter free sample of the 400-encounter pack) + EDA & baseline notebook | [Kaggle Dataset](https://www.kaggle.com/datasets/muhammadumerariyan/synthetic-outpatient-ehr-encounters) · [Kaggle Notebook](https://www.kaggle.com/code/muhammadumerariyan/synthetic-outpatient-ehr-eda-and-baseline) | CC0-1.0 (Sample) / Commercial (Full) |
 
 ## Day 1 release
 
@@ -42,4 +42,4 @@ Public free sample only (40 synthetic outpatient EHR encounters, 4 from each of 
 - Work exclusively with **100% synthetic** data or **publicly available educational materials**.
 - **Zero real patient data. Zero PHI.** No real patient records are collected, used, or processed.
 - These releases are for research, education, and AI evaluation only. They are **not for clinical use, diagnosis, treatment, or decision support**.
-- Day 1's free sample was published under **CC BY 4.0**; from Day 2, free samples are released under **CC0 1.0** (public domain). The full paid pack, when offered, is under a separate commercial license and is not published in this repository.
+- All free samples in this repository are released under **CC0 1.0** (public domain). The full paid pack, when offered, is under a separate commercial license and is not published in this repository.
