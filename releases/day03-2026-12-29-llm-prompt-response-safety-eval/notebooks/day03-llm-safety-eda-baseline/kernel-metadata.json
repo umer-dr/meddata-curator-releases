@@ -1,0 +1,22 @@
+{
+  "id": "muhammadumerariyan/synthetic-llm-safety-eda-and-baseline",
+  "title": "Synthetic LLM Safety: EDA and Baseline",
+  "code_file": "day03-llm-prompt-response-safety-eval-eda-baseline.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": "false",
+  "enable_gpu": "false",
+  "enable_tpu": "false",
+  "enable_internet": "false",
+  "keywords": [
+    "artificial intelligence",
+    "nlp",
+    "machine learning"
+  ],
+  "dataset_sources": [
+    "muhammadumerariyan/synthetic-llm-prompt-response-safety-eval"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}

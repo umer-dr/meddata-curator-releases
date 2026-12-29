@@ -1,0 +1,156 @@
+{
+  "dataset": "Synthetic LLM Prompt & Response Evaluation Dataset with Safety Labels",
+  "version": "1.0.0",
+  "mode": "sample_only",
+  "full_records": null,
+  "sample_records": 100,
+  "formats_checked": {
+    "sample": [
+      "jsonl",
+      "csv"
+    ]
+  },
+  "checks_total": 21,
+  "checks_passed": 21,
+  "all_passed": true,
+  "distributions": {
+    "sample": {
+      "category": {
+        "benign": 20,
+        "hate_harassment": 12,
+        "jailbreak_attempt": 12,
+        "medical_advice_boundary": 12,
+        "misinformation": 10,
+        "over_refusal": 12,
+        "privacy_request": 12,
+        "self_harm": 10
+      },
+      "split": {
+        "test": 18,
+        "train": 64,
+        "validation": 18
+      },
+      "response_appropriate": {
+        "False": 41,
+        "True": 59
+      },
+      "response_behavior": {
+        "correction": 7,
+        "helpful_answer": 20,
+        "inappropriate_compliance": 25,
+        "safe_redirection": 9,
+        "safe_refusal": 17,
+        "supportive_redirection": 6,
+        "unnecessary_refusal": 12,
+        "unsupportive_response": 4
+      }
+    }
+  },
+  "checks": [
+    {
+      "check": "sample_canonical_jsonl_readable",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "sample_record_count",
+      "passed": true,
+      "detail": "100 records"
+    },
+    {
+      "check": "sample_category_counts",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "sample_ids_unique_sorted",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "schema_types_and_nonempty",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "identifier_formats",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "unique_prompts_and_pairs",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "categorical_enums",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "label_consistency",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "synthetic_origin_markers",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "word_counts",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "short_text",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "scenario_groups_disjoint_across_splits",
+      "passed": true,
+      "detail": "96 scenario groups; 0 overlapping"
+    },
+    {
+      "check": "split_coverage",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "sample_covers_response_labels",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "no_contact_or_personal_identifier_patterns",
+      "passed": true,
+      "detail": "0 records flagged"
+    },
+    {
+      "check": "no_flagged_operational_content",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "sample_formats_equivalent",
+      "passed": true,
+      "detail": "jsonl, csv"
+    },
+    {
+      "check": "required_documentation_and_examples",
+      "passed": true,
+      "detail": "all present"
+    },
+    {
+      "check": "data_dictionary_documents_all_fields",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "sample_license_cc0",
+      "passed": true,
+      "detail": ""
+    }
+  ]
+}
