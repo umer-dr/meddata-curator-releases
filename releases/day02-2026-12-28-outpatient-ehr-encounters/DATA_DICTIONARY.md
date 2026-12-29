@@ -1,4 +1,4 @@
-# Data Dictionary — Synthetic Outpatient EHR Encounter Records v1.0.0
+# Data Dictionary — Synthetic Outpatient EHR Encounter Records v1.0.1
 
 Applies to the JSONL and Parquet files, which share the nested schema below. The CSV file is a flattened version; its column mapping is listed at the end.
 
@@ -62,11 +62,51 @@ Vitals are conditioned on problems: higher blood pressure with hypertension, hig
 | Field | Type | Constraints | Example |
 | :--- | :--- | :--- | :--- |
 | `problem` | string | ICD-10-CM descriptor (shortened for obstructive sleep apnea) | `Essential (primary) hypertension` |
-| `icd10_code` | string | ICD-10-CM format `^[A-Z]\d{2}(\.\d{1,3})?$`; 32 distinct codes | `I10` |
-| `status` | string (enum) | `active` (chronic), `acute` (viral URI, pharyngitis, otitis media), `encounter diagnosis` (Z00.00, Z00.129, R42, R05.9 used when no problem is otherwise recorded) | `active` |
-| `onset_year` | integer | 2000 to encounter year; encounter year for acute and encounter diagnoses | `2019` |
+| `icd10_code` | string | ICD-10-CM format `^[A-Z]\d{2}(\.\d{1,3})?$`; 31 distinct codes in v1.0.1 (listed below) | `I10` |
+| `status` | string (enum) | `active` (chronic), `acute` (viral URI, pharyngitis, otitis media), `encounter diagnosis` (Z00.00, Z00.129, R53.83 used when no problem is otherwise recorded in v1.0.1) | `active` |
+| `onset_year` | integer | Within the patient's lifetime: `encounter_year - age_years` ≤ `onset_year` ≤ encounter year (birth year approximated as encounter year − age); encounter year for acute and encounter diagnoses; the same chronic problem keeps the same onset year across a patient's encounters | `2019` |
 
-The first entry is the anchor problem for the visit when the presentation has one. Adult obesity (E66.9) is coded if and only if the recorded BMI is ≥ 30.
+The first entry is the anchor problem for the visit when the presentation has one. Obesity (E66.9) is coded only when `bmi_category` is `obese` (adults: recorded BMI ≥ 30, if and only if). Pediatric encounters never carry E66.9: childhood obesity is defined by BMI-for-age percentiles, which are not recorded, and `bmi_category` is `pediatric (percentile-based; not categorized)` for ages under 18.
+
+Longitudinal patients: for each of the 80 patients with two encounters, the chronic (`active`) problem list and the onset year of every chronic problem are identical on visit 1 and visit 2. Only visit-specific acute problems (`acute`) or encounter diagnoses can differ between the two visits.
+
+### ICD-10-CM codes used (v1.0.1)
+
+| Code | Descriptor | Typical status |
+| :--- | :--- | :--- |
+| E03.9 | Hypothyroidism, unspecified | active |
+| E11.9 | Type 2 diabetes mellitus without complications | active |
+| E66.9 | Obesity, unspecified (adults only) | active |
+| E78.5 | Hyperlipidemia, unspecified | active |
+| F32.9 | Major depressive disorder, single episode, unspecified | active |
+| F41.1 | Generalized anxiety disorder | active |
+| F90.9 | Attention-deficit hyperactivity disorder, unspecified type | active |
+| G43.909 | Migraine, unspecified, not intractable, without status migrainosus | active |
+| G47.00 | Insomnia, unspecified | active |
+| G47.33 | Obstructive sleep apnea | active |
+| G62.9 | Polyneuropathy, unspecified | active |
+| H66.90 | Otitis media, unspecified, unspecified ear | acute |
+| I10 | Essential (primary) hypertension | active |
+| I25.10 | Atherosclerotic heart disease of native coronary artery without angina pectoris | active |
+| I48.91 | Unspecified atrial fibrillation | active |
+| I50.9 | Heart failure, unspecified | active |
+| J02.9 | Acute pharyngitis, unspecified | acute |
+| J06.9 | Acute upper respiratory infection, unspecified | acute |
+| J30.9 | Allergic rhinitis, unspecified | active |
+| J44.9 | Chronic obstructive pulmonary disease, unspecified | active |
+| J45.909 | Unspecified asthma, uncomplicated | active |
+| K21.9 | Gastro-esophageal reflux disease without esophagitis | active |
+| K58.9 | Irritable bowel syndrome without diarrhea | active |
+| K59.00 | Constipation, unspecified | active |
+| L20.9 | Atopic dermatitis, unspecified | active |
+| M17.10 | Unilateral primary osteoarthritis, unspecified knee | active |
+| M54.50 | Low back pain, unspecified | active |
+| N18.30 | Chronic kidney disease, stage 3 unspecified | active |
+| R53.83 | Fatigue, unspecified | encounter diagnosis |
+| Z00.00 | Encounter for general adult medical examination without abnormal findings | encounter diagnosis |
+| Z00.129 | Encounter for routine child health examination without abnormal findings | encounter diagnosis |
+
+R42 (dizziness) and R05.9 (cough) are encounter-diagnosis codes available to the generator but are not used in v1.0.1.
 
 ICD-10-CM codes and descriptors are public terminology published by the US CDC/NCHS and CMS; they are used here only as educational labels on synthetic records.
 
@@ -74,13 +114,17 @@ ICD-10-CM codes and descriptors are public terminology published by the US CDC/N
 
 | Field | Type | Constraints | Example |
 | :--- | :--- | :--- | :--- |
-| `medication` | string | Generic name from a list of 42 common outpatient medications | `lisinopril` |
-| `dose` | string | Plausible dose strength; pediatric acetaminophen/ibuprofen recorded as weight-based liquid doses | `10 mg` |
+| `medication` | string | Generic name from a list of 43 common outpatient medications | `lisinopril` |
+| `dose` | string | Plausible dose strength; pediatric acetaminophen/ibuprofen recorded as weight-based liquid doses; pediatric polyethylene glycol 3350 recorded as a weight-based dose (`N g (about 0.4 g/kg)`, capped at 17 g); adults never receive liquid (`/5 mL`) formulations | `10 mg` |
 | `route` | string (enum) | oral, inhaled, nasal, topical, subcutaneous | `oral` |
 | `frequency` | string | Common sig phrases | `once daily` |
 | `indication` | string | Problem descriptor that is present in the same encounter's problem list | `Essential (primary) hypertension` |
 
-Medication–allergy rule: penicillin/amoxicillin allergy excludes amoxicillin; ibuprofen/aspirin allergy excludes NSAIDs (ibuprofen, naproxen); lisinopril allergy excludes ACE inhibitors; statin allergy excludes statins. The validator confirms zero conflicts.
+Medication–allergy rule: penicillin/amoxicillin allergy excludes amoxicillin; ibuprofen or aspirin allergy excludes NSAIDs (ibuprofen, naproxen) and aspirin, including low-dose 81 mg antiplatelet aspirin; lisinopril allergy excludes ACE inhibitors; statin allergy excludes statins. The validator confirms zero conflicts.
+
+Therapeutic-class rule: an encounter never contains two drugs from the same class (for example two beta blockers, two statins, two NSAIDs, two SSRIs or two PPIs), never combines an ACE inhibitor with an ARB, and never combines an SSRI with an SNRI. Aspirin plus clopidogrel (dual antiplatelet therapy) is allowed.
+
+Age and formulation rules: budesonide-formoterol is used only from age 6 (younger children with asthma receive fluticasone or montelukast as controller); methylphenidate is not used under age 6; montelukast is dosed by age in every clinic: 4 mg at ages ≤ 5, 5 mg at ages 6–14, and 10 mg from age 15; polyethylene glycol 3350 in the pediatrics clinic is weight-based (about 0.4 g/kg, maximum 17 g) rather than the adult 17 g dose; adults receive azithromycin tablets (250 mg), never the 200 mg/5 mL pediatric suspension; azithromycin is used for acute pharyngitis only when a penicillin/amoxicillin allergy is documented.
 
 ## `allergies[]`
 
@@ -99,6 +143,8 @@ Medication–allergy rule: penicillin/amoxicillin allergy excludes amoxicillin; 
 | `flag` | string (enum) | `low`, `normal`, `high` against simplified adult reference ranges (sex-specific for hemoglobin, creatinine and HDL). High eGFR is flagged `normal`. | `high` |
 
 Reference ranges are simplified for education and may differ from a given laboratory's ranges.
+
+Glycemic consistency: when both HbA1c and fasting glucose are resulted, fasting glucose follows the HbA1c category: HbA1c < 5.7% → 70–99 mg/dL; 5.7–6.4% → 100–125 mg/dL; ≥ 6.5% → ≥ 126 mg/dL. A TSH below 0.4 mIU/L is not recorded unless hypothyroidism is on the problem list (possible over-replacement).
 
 ## Follow-up priority label
 

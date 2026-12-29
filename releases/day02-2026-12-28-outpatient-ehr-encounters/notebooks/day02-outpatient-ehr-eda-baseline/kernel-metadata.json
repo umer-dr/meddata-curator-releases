@@ -11,8 +11,7 @@
   "keywords": [
     "healthcare",
     "health",
-    "medicine",
-    "nlp"
+    "medicine"
   ],
   "dataset_sources": [
     "muhammadumerariyan/synthetic-outpatient-ehr-encounters"

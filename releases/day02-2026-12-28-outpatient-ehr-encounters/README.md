@@ -1,4 +1,4 @@
-# Synthetic Outpatient EHR Encounter Records (v1.0.0)
+# Synthetic Outpatient EHR Encounter Records (v1.0.1)
 
 **100% synthetic. Zero real patient data. Zero PHI.**
 
@@ -6,7 +6,7 @@ Structured outpatient electronic health record (EHR) encounters for medical AI, 
 
 Created by **Muhammad Umer Ariyan — Astronaut Solutions** · [muhammadumer.com](https://muhammadumer.com)
 
-- Full paid pack (400 encounters from 320 synthetic patients): sold separately on Gumroad; details via the [GitHub releases repository](https://github.com/umer-dr/meddata-curator-releases)
+- Full paid pack (400 encounters from 320 synthetic patients): [product details](https://muhammadumer.com/products/)
 - Free sample (40 encounters, stratified: 4 from each of 10 clinics): included under [`sample/`](sample/)
 
 ---
@@ -21,7 +21,7 @@ Real EHR extracts are hard to share because of privacy rules. This pack gives yo
 - Teach health informatics, ICD-10-CM coding concepts, and clinical feature engineering.
 - Generate test fixtures for EHR dashboards and FHIR-mapping prototypes.
 
-## Dataset statistics (v1.0.0)
+## Dataset statistics (v1.0.1)
 
 | Statistic | Full pack | Free sample |
 | :--- | ---: | ---: |
@@ -29,23 +29,23 @@ Real EHR extracts are hard to share because of privacy rules. This pack gives yo
 | Synthetic patients | 320 (80 with 2 encounters) | 40 |
 | Clinics | 10 | 10 |
 | Encounters per clinic | 40 | 4 |
-| Problem-list entries | 991 | 105 |
-| Medication entries | 824 | 88 |
-| Lab results | 1,436 | 162 |
-| Distinct ICD-10-CM codes | 32 | 24 |
-| Distinct medications | 42 | 28 |
-| Encounters with ≥1 documented allergy | 127 | 13 |
-| Age range | 1–89 years | — |
+| Problem-list entries | 1,092 | 121 |
+| Medication entries | 913 | 100 |
+| Lab results | 1,500 | 144 |
+| Distinct ICD-10-CM codes | 31 | 24 |
+| Distinct medications | 43 | 35 |
+| Encounters with ≥1 documented allergy | 121 | 14 |
+| Age range | 2–89 years | 2–89 years |
 | Encounter dates (synthetic) | 2025-01-06 to 2026-04-11 | — |
 
 **Clinics (40 encounters each):** Internal Medicine, Family Medicine, Cardiology, Endocrinology, Pulmonology, Gastroenterology, Neurology, Orthopedics, Pediatrics, Psychiatry/Behavioral Health.
 
-**Follow-up priority (full pack):** routine 204 · soon 125 · urgent 71
+**Follow-up priority (full pack):** routine 212 · soon 117 · urgent 71
 **Follow-up priority (free sample):** routine 13 · soon 15 · urgent 12
 
-**Sex:** male 204 · female 196. **Age bands:** 0-17: 40 · 18-44: 99 · 45-64: 156 · 65+: 105.
+**Sex:** male 197 · female 203. **Age bands:** 0-17: 40 · 18-44: 90 · 45-64: 176 · 65+: 94.
 
-**Most frequent problems:** Obesity, unspecified (E66.9) · Essential hypertension (I10) · Hyperlipidemia (E78.5) · Type 2 diabetes mellitus (E11.9) · GERD (K21.9).
+**Most frequent problems:** Obesity, unspecified (E66.9, adults only) · Essential hypertension (I10) · Hyperlipidemia (E78.5) · Type 2 diabetes mellitus (E11.9) · GERD (K21.9).
 
 **Formats:** JSONL (nested, canonical), CSV (flattened; nested lists stored as JSON strings), Parquet (nested, Zstandard).
 
@@ -73,7 +73,7 @@ Real EHR extracts are hard to share because of privacy rules. This pack gives yo
 
 Full field definitions: [DATA_DICTIONARY.md](DATA_DICTIONARY.md).
 
-## Example record (abridged)
+## Example record (`OEHR-0037`, complete)
 
 ```json
 {
@@ -82,17 +82,54 @@ Full field definitions: [DATA_DICTIONARY.md](DATA_DICTIONARY.md).
   "encounter_sequence": 1,
   "encounter_date": "2025-10-22",
   "clinic": "Internal Medicine",
-  "visit_type": "new patient visit",
-  "demographics": {"age_years": 74, "sex": "female", "age_band": "65+", "smoking_status": "never", "alcohol_use": "none"},
-  "chief_complaint": "fatigue for several weeks",
-  "vitals": {"temperature_c": 37.0, "heart_rate_bpm": 80, "respiratory_rate_bpm": 17, "systolic_bp_mmhg": 120,
-             "diastolic_bp_mmhg": 74, "spo2_percent": 98, "height_cm": 160.5, "weight_kg": 64.9, "bmi": 25.2,
-             "bmi_category": "overweight", "bp_category": "elevated"},
-  "problem_list": [{"problem": "Hyperlipidemia, unspecified", "icd10_code": "E78.5", "status": "active", "onset_year": 2025}],
-  "medications": [{"medication": "atorvastatin", "dose": "80 mg", "route": "oral", "frequency": "once daily at bedtime",
-                   "indication": "Hyperlipidemia, unspecified"}],
+  "visit_type": "follow-up visit",
+  "demographics": {
+    "age_years": 74,
+    "sex": "female",
+    "age_band": "65+",
+    "smoking_status": "never",
+    "alcohol_use": "none"
+  },
+  "chief_complaint": "diabetes follow-up",
+  "vitals": {
+    "temperature_c": 36.8,
+    "heart_rate_bpm": 81,
+    "respiratory_rate_bpm": 14,
+    "systolic_bp_mmhg": 128,
+    "diastolic_bp_mmhg": 76,
+    "spo2_percent": 97,
+    "height_cm": 160.5,
+    "weight_kg": 67.1,
+    "bmi": 26.0,
+    "bmi_category": "overweight",
+    "bp_category": "elevated"
+  },
+  "problem_list": [
+    {
+      "problem": "Type 2 diabetes mellitus without complications",
+      "icd10_code": "E11.9",
+      "status": "active",
+      "onset_year": 2013
+    },
+    {
+      "problem": "Hyperlipidemia, unspecified",
+      "icd10_code": "E78.5",
+      "status": "active",
+      "onset_year": 2025
+    }
+  ],
+  "medications": [
+    {
+      "medication": "glipizide",
+      "dose": "5 mg",
+      "route": "oral",
+      "frequency": "once daily",
+      "indication": "Type 2 diabetes mellitus without complications"
+    }
+  ],
   "allergies": [],
-  "labs": [{"test": "LDL_cholesterol", "value": 114, "unit": "mg/dL", "flag": "high"}]
+  "labs": [],
+  "follow_up_priority": "routine"
 }
 ```
 
@@ -112,7 +149,7 @@ print(len(rows), rows[0]["problem_list"][0]["icd10_code"])
 ```
 
 - `examples/quickstart.py` loads JSONL, CSV or Parquet and prints clinic, priority, problem and medication summaries plus one record (standard library only for JSONL/CSV).
-- `examples/baseline_followup_priority.py` builds tabular features and compares a majority-class baseline, multinomial logistic regression and a random forest on predicting `follow_up_priority`. On the full pack (stratified 75/25 split, seed 42): majority baseline accuracy 0.51 / macro-F1 0.23; logistic regression 0.64 / 0.61; random forest 0.75 / 0.70. The most important random-forest features are systolic and diastolic blood pressure, problem count, age and HbA1c.
+- `examples/baseline_followup_priority.py` builds tabular features and compares a majority-class baseline, multinomial logistic regression and a random forest on predicting `follow_up_priority`. On the full pack (stratified 75/25 split, seed 42): majority baseline accuracy 0.53 / macro-F1 0.23; logistic regression 0.59 / 0.57; random forest 0.81 / 0.76. The most important random-forest features are systolic and diastolic blood pressure, problem count, age and HbA1c.
 
 ## Free sample vs full paid pack
 
@@ -125,7 +162,7 @@ print(len(rows), rows[0]["problem_list"][0]["icd10_code"])
 | Docs + example scripts | yes | yes |
 | Generator script | no | yes |
 | License | CC0 1.0 (public domain) | Indie/Researcher or Commercial/Team (see LICENSE_COMMERCIAL.txt in the paid pack) |
-| Where | Kaggle / GitHub | Gumroad (sold separately) |
+| Where | Kaggle / GitHub | [muhammadumer.com/products](https://muhammadumer.com/products/) |
 
 ## Generation and limitations (summary)
 
@@ -146,7 +183,7 @@ Records are composed deterministically (seed 20261228) from authored clinic-spec
 ```bibtex
 @dataset{ariyan2026_outpatient_ehr_encounters,
   author    = {Muhammad Umer Ariyan},
-  title     = {Synthetic Outpatient EHR Encounter Records (v1.0.0)},
+  title     = {Synthetic Outpatient EHR Encounter Records (v1.0.1)},
   year      = {2026},
   publisher = {Astronaut Solutions},
   url       = {https://github.com/umer-dr/meddata-curator-releases}
