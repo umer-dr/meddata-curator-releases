@@ -1,6 +1,6 @@
 {
   "id": "muhammadumerariyan/ai-healthcare-eda-synthetic-clinical-soap",
-  "title": "AI Healthcare EDA: Analyzing Synthetic Clinical SOAP Notes & AI Scribe Errors",
+  "title": "AI Healthcare EDA: Synthetic Clinical SOAP",
   "code_file": "ai-healthcare-eda.ipynb",
   "language": "python",
   "kernel_type": "notebook",
@@ -9,10 +9,10 @@
   "enable_tpu": "false",
   "enable_internet": "false",
   "keywords": [
-    "healthcare",
     "medicine",
+    "healthcare",
     "nlp",
-    "exploratory data analysis"
+    "health"
   ],
   "dataset_sources": [
     "muhammadumerariyan/clinical-soap-faithfulness-eval"
